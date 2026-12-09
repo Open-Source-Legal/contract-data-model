@@ -46,6 +46,7 @@ def test_parser_output_is_a_document_export(
     [
         (samples.PARAGRAPH_LABEL, "AnnotationLabelPythonType"),
         (samples.LABEL_SET, "OpenContractsLabelSetType"),
+        (samples.LABEL_SET_WITHOUT_ICON, "OpenContractsLabelSetType"),
         (samples.TEXT_DOCUMENT, "OpenContractDocExport"),
         (samples.CORPUS_EXPORT_V3, "OpenContractsExportDataJsonPythonTypeV3"),
         (samples.CORPUS_EXPORT_V2, "OpenContractsExportDataJsonV2Type"),

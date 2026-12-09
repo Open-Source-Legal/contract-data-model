@@ -49,6 +49,17 @@ LABEL_SET: OpenContractsLabelSetType = {
     "creator": "user@example.com",
 }
 
+# What an analyzer suggests when it has no icon: PlasmaPDF's packaging helper
+# and OpenContracts' analyzer importer both take a null name with null data.
+LABEL_SET_WITHOUT_ICON: OpenContractsLabelSetType = {
+    "id": "clause-classifier-labels",
+    "title": "Clause classifier labels",
+    "description": "Labels the clause classifier applies.",
+    "icon_data": None,
+    "icon_name": None,
+    "creator": "user@example.com",
+}
+
 CORPUS: OpenContractCorpusV2Type = {
     "id": 21,
     "title": "Supplier agreements",
@@ -357,7 +368,7 @@ GENERATED_CORPUS: OpenContractsGeneratedCorpusPythonType = {
     },
     "doc_labels": {"Contract": CONTRACT_LABEL},
     "text_labels": {"PARAGRAPH": PARAGRAPH_LABEL},
-    "label_set": LABEL_SET,
+    "label_set": LABEL_SET_WITHOUT_ICON,
 }
 
 FUNSD_PAGE: PageFundsAnnotationsExportType = {

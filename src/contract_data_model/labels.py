@@ -34,5 +34,7 @@ class OpenContractsLabelSetType(TypedDict):
     title: str
     description: str
     icon_data: Optional[str]
-    icon_name: str
+    # An export writes "" when the label set has no icon. An analyzer's
+    # suggested label set carries null here beside null ``icon_data``.
+    icon_name: Optional[str]
     creator: str

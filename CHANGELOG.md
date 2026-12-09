@@ -28,3 +28,7 @@ First release. The types are those of OpenContracts'
 
 - A bare `dict` annotation is now `dict[str, Any]`. The JSON it describes is
   the same.
+- `OpenContractsLabelSetType.icon_name` may be null, as PlasmaPDF declared it
+  and as `OpenContractCorpusTemplateType.icon_name` already was. Analyzers
+  suggest label sets with a null icon name beside null `icon_data`, and the
+  OpenContracts importer reads the name only when there is icon data.
