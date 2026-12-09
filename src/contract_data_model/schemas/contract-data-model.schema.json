@@ -1,0 +1,2622 @@
+{
+  "$defs": {
+    "ActionTrailExport": {
+      "description": "Complete action trail for export.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/CorpusActionExport"
+          },
+          "type": "array"
+        },
+        "executions": {
+          "items": {
+            "$ref": "#/$defs/CorpusActionExecutionExport"
+          },
+          "type": "array"
+        },
+        "stats": {
+          "$ref": "#/$defs/ActionTrailStatsExport"
+        }
+      },
+      "required": [
+        "actions",
+        "executions",
+        "stats"
+      ],
+      "title": "ActionTrailExport",
+      "type": "object"
+    },
+    "ActionTrailStatsExport": {
+      "description": "Statistics for action trail export.",
+      "properties": {
+        "completed": {
+          "type": "integer"
+        },
+        "exported_count": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "total_executions": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_executions",
+        "completed",
+        "failed",
+        "exported_count"
+      ],
+      "title": "ActionTrailStatsExport",
+      "type": "object"
+    },
+    "AgentConfigExport": {
+      "description": "Export format for corpus and document agent configurations.",
+      "properties": {
+        "corpus_agent_instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document_agent_instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "corpus_agent_instructions",
+        "document_agent_instructions"
+      ],
+      "title": "AgentConfigExport",
+      "type": "object"
+    },
+    "AnalyzerManifest": {
+      "properties": {
+        "doc_labels": {
+          "items": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "array"
+        },
+        "label_set": {
+          "$ref": "#/$defs/OpenContractsLabelSetType"
+        },
+        "metadata": {
+          "$ref": "#/$defs/AnalyzerMetaDataType"
+        },
+        "text_labels": {
+          "items": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "metadata",
+        "doc_labels",
+        "text_labels",
+        "label_set"
+      ],
+      "title": "AnalyzerManifest",
+      "type": "object"
+    },
+    "AnalyzerMetaDataType": {
+      "properties": {
+        "author_email": {
+          "type": "string"
+        },
+        "author_name": {
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon_base_64_data": {
+          "type": "string"
+        },
+        "icon_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "more_details_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "title",
+        "dependencies",
+        "author_name",
+        "author_email",
+        "more_details_url",
+        "icon_base_64_data",
+        "icon_name"
+      ],
+      "title": "AnalyzerMetaDataType",
+      "type": "object"
+    },
+    "AnnotatedDocumentData": {
+      "properties": {
+        "doc_id": {
+          "type": "integer"
+        },
+        "doc_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "labelled_spans": {
+          "items": {
+            "$ref": "#/$defs/SpanAnnotation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "labelled_spans",
+        "doc_labels",
+        "doc_id"
+      ],
+      "title": "AnnotatedDocumentData",
+      "type": "object"
+    },
+    "AnnotationGroup": {
+      "properties": {
+        "doc_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "labelled_spans": {
+          "items": {
+            "$ref": "#/$defs/SpanAnnotation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "labelled_spans",
+        "doc_labels"
+      ],
+      "title": "AnnotationGroup",
+      "type": "object"
+    },
+    "AnnotationLabelPythonType": {
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label_type": {
+          "$ref": "#/$defs/LabelType"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "color",
+        "description",
+        "icon",
+        "text",
+        "label_type"
+      ],
+      "title": "AnnotationLabelPythonType",
+      "type": "object"
+    },
+    "BoundingBoxPythonType": {
+      "description": "Bounding box for pdf box on a pdf page",
+      "properties": {
+        "bottom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "left": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "top": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "required": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "title": "BoundingBoxPythonType",
+      "type": "object"
+    },
+    "ChatMessageExport": {
+      "description": "Export format for ChatMessage.\nOptional - only included if include_conversations=True.",
+      "properties": {
+        "approved_by_email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "conversation_id": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "creator_email": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "message_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "tool_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "conversation_id",
+        "content",
+        "message_type",
+        "state",
+        "role",
+        "tool_name",
+        "approved_by_email",
+        "creator_email",
+        "created"
+      ],
+      "title": "ChatMessageExport",
+      "type": "object"
+    },
+    "CompactAnnotationJsonType": {
+      "description": "Compact v2 multipage annotation JSON.\n\nStored in ``Annotation.json`` when the compact format is used.\nDetected by ``\"v\": 2`` marker.",
+      "properties": {
+        "p": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CompactPageAnnotationType"
+          },
+          "type": "object"
+        },
+        "v": {
+          "const": 2,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "v",
+        "p"
+      ],
+      "title": "CompactAnnotationJsonType",
+      "type": "object"
+    },
+    "CompactPageAnnotationType": {
+      "description": "Compact v2 per-page annotation data. Replaces\n:class:`OpenContractsSinglePageAnnotationType` in the v2 format.\n\n- ``b``: Bounds as ``[top, left, right, bottom]`` array.\n- ``t``: Token indices as range-encoded string (e.g. ``\"35-37,40\"``).",
+      "properties": {
+        "b": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "t": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "b",
+        "t"
+      ],
+      "title": "CompactPageAnnotationType",
+      "type": "object"
+    },
+    "ContentModality": {
+      "description": "Content modalities that can be present in an annotation or supported by an embedder.\n\nUsed to track:\n- What types of content an annotation contains (content_modalities field)\n- What modalities an embedder can process (supported_modalities attribute)\n\nThis enables embedders to filter annotations they can process and allows\ncross-modal similarity search when embedders support multiple modalities\nin the same vector space (e.g., CLIP for text + images).",
+      "enum": [
+        "TEXT",
+        "IMAGE",
+        "AUDIO",
+        "TABLE",
+        "VIDEO"
+      ],
+      "title": "ContentModality",
+      "type": "string"
+    },
+    "ConversationExport": {
+      "description": "Export format for Conversation (discussion threads).\nOptional - only included if include_conversations=True.",
+      "properties": {
+        "agent_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conversation_type": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "creator_email": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_public": {
+          "type": "boolean"
+        },
+        "modified": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "conversation_type",
+        "agent_type",
+        "is_public",
+        "creator_email",
+        "created",
+        "modified"
+      ],
+      "title": "ConversationExport",
+      "type": "object"
+    },
+    "CorpusActionExecutionExport": {
+      "description": "Export format for a single action execution.",
+      "properties": {
+        "action_name": {
+          "type": "string"
+        },
+        "action_type": {
+          "type": "string"
+        },
+        "affected_objects": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document_id": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_message": {
+          "type": "string"
+        },
+        "execution_metadata": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "queued_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "action_name",
+        "action_type",
+        "document_id",
+        "status",
+        "trigger",
+        "queued_at",
+        "started_at",
+        "completed_at",
+        "duration_seconds",
+        "affected_objects",
+        "error_message",
+        "execution_metadata"
+      ],
+      "title": "CorpusActionExecutionExport",
+      "type": "object"
+    },
+    "CorpusActionExport": {
+      "description": "Export format for a corpus action configuration.",
+      "properties": {
+        "action_type": {
+          "type": "string"
+        },
+        "agent_config_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analyzer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "fieldset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pre_authorized_tools": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "task_instructions": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "action_type",
+        "trigger",
+        "disabled",
+        "fieldset_id",
+        "analyzer_id",
+        "agent_config_id",
+        "task_instructions",
+        "pre_authorized_tools"
+      ],
+      "title": "CorpusActionExport",
+      "type": "object"
+    },
+    "CorpusFolderExport": {
+      "description": "Export format for CorpusFolder - hierarchical folder structure.\nStores full path for easier reconstruction.",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_public": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "color",
+        "icon",
+        "tags",
+        "is_public",
+        "parent_id",
+        "path"
+      ],
+      "title": "CorpusFolderExport",
+      "type": "object"
+    },
+    "DocumentPathExport": {
+      "description": "Export format for DocumentPath - version tree for document paths.\nPreserves full version history within corpus.",
+      "properties": {
+        "created": {
+          "type": "string"
+        },
+        "document_ref": {
+          "type": "string"
+        },
+        "external_id": {
+          "type": "string"
+        },
+        "folder_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ingestion_metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ingestion_source_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_current": {
+          "type": "boolean"
+        },
+        "is_deleted": {
+          "type": "boolean"
+        },
+        "parent_version_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "version_number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_ref",
+        "folder_path",
+        "path",
+        "version_number",
+        "parent_version_number",
+        "is_current",
+        "is_deleted",
+        "created"
+      ],
+      "title": "DocumentPathExport",
+      "type": "object"
+    },
+    "FunsdAnnotationLoaderMapType": {
+      "properties": {
+        "page": {
+          "items": {
+            "$ref": "#/$defs/FunsdAnnotationLoaderOutputType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "page"
+      ],
+      "title": "FunsdAnnotationLoaderMapType",
+      "type": "object"
+    },
+    "FunsdAnnotationLoaderOutputType": {
+      "properties": {
+        "bboxes": {
+          "items": {
+            "maxItems": 4,
+            "minItems": 4,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "ner_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tokens": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "tokens",
+        "bboxes",
+        "ner_tags",
+        "image"
+      ],
+      "title": "FunsdAnnotationLoaderOutputType",
+      "type": "object"
+    },
+    "FunsdAnnotationType": {
+      "properties": {
+        "box": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "linking": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/FunsdTokenType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "box",
+        "text",
+        "label",
+        "words",
+        "linking",
+        "id",
+        "parent_id"
+      ],
+      "title": "FunsdAnnotationType",
+      "type": "object"
+    },
+    "FunsdTokenType": {
+      "properties": {
+        "box": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "box",
+        "text"
+      ],
+      "title": "FunsdTokenType",
+      "type": "object"
+    },
+    "IngestionSourceExport": {
+      "description": "Export format for IngestionSource - a named integration that produces documents.\n\nNote: config is always exported as an empty dict ``{}`` because it may\ncontain credentials. Importers should reconfigure sources after import.",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "config": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source_type",
+        "config",
+        "active"
+      ],
+      "title": "IngestionSourceExport",
+      "type": "object"
+    },
+    "LabelLookupPythonType": {
+      "description": "We need to inject these objs into our pipeline so tha tasks can\nlook up text or doc label pks by their *name* without needing to\nhit the database across some unknown number N tasks later in the\npipeline. We preload the lookups as this lets us look them up only\nonce with only a very small memory cost.",
+      "properties": {
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "text_labels",
+        "doc_labels"
+      ],
+      "title": "LabelLookupPythonType",
+      "type": "object"
+    },
+    "LabelType": {
+      "description": "What an annotation label can be applied to (``label_type``).",
+      "enum": [
+        "DOC_TYPE_LABEL",
+        "TOKEN_LABEL",
+        "RELATIONSHIP_LABEL",
+        "SPAN_LABEL"
+      ],
+      "title": "LabelType",
+      "type": "string"
+    },
+    "ManualColumnExport": {
+      "description": "Export format for a manual-entry Column inside a corpus's metadata\nFieldset.  Extraction-only fields (``query``, ``match_text``) are\nintentionally omitted — only manual-entry columns are exported.\n\n``id`` is the source Column pk as a string, used to remap Datacells\non import.",
+      "properties": {
+        "data_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "default_value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "display_order": {
+          "type": "integer"
+        },
+        "help_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "output_type": {
+          "type": "string"
+        },
+        "validation_config": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "output_type",
+        "data_type",
+        "validation_config",
+        "default_value",
+        "help_text",
+        "display_order"
+      ],
+      "title": "ManualColumnExport",
+      "type": "object"
+    },
+    "ManualDatacellExport": {
+      "description": "Export format for a manual-entry Datacell (a value entered against a\nmanual Column on a specific document).  Only non-extract datacells\nare exported (``extract__isnull=True``).\n\n``column_id`` references a ``ManualColumnExport.id``.  ``document_ref``\nmatches the ``document_ref`` field on ``DocumentPathExport`` — the\ndocument hash when available, otherwise the in-zip filename — so the\nimporter can re-link via the same lookup map.",
+      "properties": {
+        "column_id": {
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_definition": {
+          "type": "string"
+        },
+        "document_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "document_ref",
+        "data",
+        "data_definition"
+      ],
+      "title": "ManualDatacellExport",
+      "type": "object"
+    },
+    "MessageVoteExport": {
+      "description": "Export format for MessageVote.\nOptional - only included if include_conversations=True.",
+      "properties": {
+        "created": {
+          "type": "string"
+        },
+        "creator_email": {
+          "type": "string"
+        },
+        "message_id": {
+          "type": "string"
+        },
+        "vote_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "vote_type",
+        "creator_email",
+        "created"
+      ],
+      "title": "MessageVoteExport",
+      "type": "object"
+    },
+    "MetadataSchemaExport": {
+      "description": "Export format for a corpus's manual-metadata schema.  Mirrors the\nOneToOneField ``Corpus.metadata_schema`` -> ``Fieldset`` relation,\nplus the manual subset of its Columns and the user-entered\nDatacell values.",
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ManualColumnExport"
+          },
+          "type": "array"
+        },
+        "datacells": {
+          "items": {
+            "$ref": "#/$defs/ManualDatacellExport"
+          },
+          "type": "array"
+        },
+        "fieldset_description": {
+          "type": "string"
+        },
+        "fieldset_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fieldset_name",
+        "fieldset_description",
+        "columns",
+        "datacells"
+      ],
+      "title": "MetadataSchemaExport",
+      "type": "object"
+    },
+    "OpenContractCorpusTemplateType": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon_data": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "icon_data",
+        "icon_name",
+        "creator"
+      ],
+      "title": "OpenContractCorpusTemplateType",
+      "type": "object"
+    },
+    "OpenContractCorpusType": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon_data": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label_set": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "icon_data",
+        "icon_name",
+        "creator",
+        "id",
+        "label_set"
+      ],
+      "title": "OpenContractCorpusType",
+      "type": "object"
+    },
+    "OpenContractCorpusV2Type": {
+      "description": "Extended corpus type for V2 exports that includes additional configuration.\nBackward compatible with V1 by inheriting from OpenContractCorpusType.",
+      "properties": {
+        "allow_comments": {
+          "type": "boolean"
+        },
+        "corpus_agent_instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "creator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "document_agent_instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon_data": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "integer"
+        },
+        "label_set": {
+          "type": "string"
+        },
+        "post_processors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preferred_embedder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "icon_data",
+        "icon_name",
+        "creator",
+        "id",
+        "label_set"
+      ],
+      "title": "OpenContractCorpusV2Type",
+      "type": "object"
+    },
+    "OpenContractDocExport": {
+      "description": "Each individual document's annotations are exported and imported into\nand out of jsons with this form. Inherits doc_labels and labelled_text\nfrom OpenContractsDocAnnotations",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "custom_meta": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "doc_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "file_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labelled_text": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsAnnotationPythonType"
+          },
+          "type": "array"
+        },
+        "page_count": {
+          "type": "integer"
+        },
+        "pawls_file_content": {
+          "items": {
+            "$ref": "#/$defs/PawlsPagePythonType"
+          },
+          "type": "array"
+        },
+        "pdf_file_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        },
+        "structural_set_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_labels",
+        "labelled_text",
+        "title",
+        "content",
+        "description",
+        "pawls_file_content",
+        "page_count"
+      ],
+      "title": "OpenContractDocExport",
+      "type": "object"
+    },
+    "OpenContractsAnalysisTaskResult": {
+      "properties": {
+        "annotations": {
+          "$ref": "#/$defs/OpenContractsDocAnnotations"
+        },
+        "doc_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doc_id",
+        "annotations"
+      ],
+      "title": "OpenContractsAnalysisTaskResult",
+      "type": "object"
+    },
+    "OpenContractsAnnotatedDocumentImportType": {
+      "description": "This is the type of the data.json that goes into our import for a single\ndocument with its annotations and labels.",
+      "properties": {
+        "doc_data": {
+          "$ref": "#/$defs/OpenContractDocExport"
+        },
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "pdf_base64": {
+          "type": "string"
+        },
+        "pdf_name": {
+          "type": "string"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "doc_data",
+        "pdf_base64",
+        "pdf_name",
+        "doc_labels",
+        "text_labels"
+      ],
+      "title": "OpenContractsAnnotatedDocumentImportType",
+      "type": "object"
+    },
+    "OpenContractsAnnotationPythonType": {
+      "description": "Data type for individual Open Contract annotation data type converted\ninto JSON. Note the models have a number of additional fields that are not\nrelevant for import/export purposes.\n\nThe content_modalities field indicates what types of content are referenced\nby this annotation's tokens. Possible values: \"TEXT\", \"IMAGE\".",
+      "properties": {
+        "annotationLabel": {
+          "type": "string"
+        },
+        "annotation_json": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/OpenContractsSinglePageAnnotationType"
+              },
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/CompactAnnotationJsonType"
+            },
+            {
+              "$ref": "#/$defs/TextSpanData"
+            }
+          ]
+        },
+        "annotation_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_modalities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "link_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "long_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "type": "integer"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rawText": {
+          "type": "string"
+        },
+        "structural": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "annotationLabel",
+        "rawText",
+        "page",
+        "annotation_json",
+        "parent_id",
+        "annotation_type",
+        "structural"
+      ],
+      "title": "OpenContractsAnnotationPythonType",
+      "type": "object"
+    },
+    "OpenContractsDocAnnotations": {
+      "properties": {
+        "doc_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "labelled_text": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsAnnotationPythonType"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "doc_labels",
+        "labelled_text"
+      ],
+      "title": "OpenContractsDocAnnotations",
+      "type": "object"
+    },
+    "OpenContractsExportDataJsonPythonType": {
+      "description": "This is the type of the data.json that goes into our export zips and\ncarries the annotations and annotation information",
+      "properties": {
+        "annotated_docs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OpenContractDocExport"
+          },
+          "type": "object"
+        },
+        "corpus": {
+          "$ref": "#/$defs/OpenContractCorpusType"
+        },
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "label_set": {
+          "$ref": "#/$defs/OpenContractsLabelSetType"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "annotated_docs",
+        "doc_labels",
+        "text_labels",
+        "corpus",
+        "label_set"
+      ],
+      "title": "OpenContractsExportDataJsonPythonType",
+      "type": "object"
+    },
+    "OpenContractsExportDataJsonPythonTypeV3": {
+      "description": "Export format V3.0 — canonical-CAML corpus export.\n\nIdentical to V2 minus the two top-level fields ``md_description`` and\n``md_description_revisions``. Under V3 the corpus description is the\nReadme.CAML Document, which ships in ``annotated_docs`` like every\nother Document; description revisions are version-tree siblings on\nthe Readme.CAML DocumentPath chain. See the Canonical-CAML\nDescription Refactor design doc §4.8.\n\nThe V2 TypedDict (``OpenContractsExportDataJsonV2Type``) is preserved\nso the V2 import shim can still type-check legacy archives.",
+      "properties": {
+        "action_trail": {
+          "$ref": "#/$defs/ActionTrailExport"
+        },
+        "agent_config": {
+          "$ref": "#/$defs/AgentConfigExport"
+        },
+        "annotated_docs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OpenContractDocExport"
+          },
+          "type": "object"
+        },
+        "conversations": {
+          "items": {
+            "$ref": "#/$defs/ConversationExport"
+          },
+          "type": "array"
+        },
+        "corpus": {
+          "$ref": "#/$defs/OpenContractCorpusV2Type"
+        },
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "document_paths": {
+          "items": {
+            "$ref": "#/$defs/DocumentPathExport"
+          },
+          "type": "array"
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/$defs/CorpusFolderExport"
+          },
+          "type": "array"
+        },
+        "ingestion_sources": {
+          "items": {
+            "$ref": "#/$defs/IngestionSourceExport"
+          },
+          "type": "array"
+        },
+        "label_set": {
+          "$ref": "#/$defs/OpenContractsLabelSetType"
+        },
+        "message_votes": {
+          "items": {
+            "$ref": "#/$defs/MessageVoteExport"
+          },
+          "type": "array"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/ChatMessageExport"
+          },
+          "type": "array"
+        },
+        "metadata_schema": {
+          "$ref": "#/$defs/MetadataSchemaExport"
+        },
+        "post_processors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        },
+        "structural_annotation_sets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/StructuralAnnotationSetExport"
+          },
+          "type": "object"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "annotated_docs",
+        "doc_labels",
+        "text_labels",
+        "corpus",
+        "label_set",
+        "structural_annotation_sets",
+        "folders",
+        "document_paths",
+        "relationships",
+        "agent_config",
+        "post_processors"
+      ],
+      "title": "OpenContractsExportDataJsonPythonTypeV3",
+      "type": "object"
+    },
+    "OpenContractsExportDataJsonV2Type": {
+      "description": "Export format V2.0 - Comprehensive corpus export including all new features\nadded since original export design.\n\nBackward compatible: Old importers will ignore new fields.\nNew importers check 'version' field to determine format.",
+      "properties": {
+        "action_trail": {
+          "$ref": "#/$defs/ActionTrailExport"
+        },
+        "agent_config": {
+          "$ref": "#/$defs/AgentConfigExport"
+        },
+        "annotated_docs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OpenContractDocExport"
+          },
+          "type": "object"
+        },
+        "conversations": {
+          "items": {
+            "$ref": "#/$defs/ConversationExport"
+          },
+          "type": "array"
+        },
+        "corpus": {
+          "$ref": "#/$defs/OpenContractCorpusV2Type"
+        },
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "document_paths": {
+          "items": {
+            "$ref": "#/$defs/DocumentPathExport"
+          },
+          "type": "array"
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/$defs/CorpusFolderExport"
+          },
+          "type": "array"
+        },
+        "ingestion_sources": {
+          "items": {
+            "$ref": "#/$defs/IngestionSourceExport"
+          },
+          "type": "array"
+        },
+        "label_set": {
+          "$ref": "#/$defs/OpenContractsLabelSetType"
+        },
+        "md_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "md_description_revisions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "message_votes": {
+          "items": {
+            "$ref": "#/$defs/MessageVoteExport"
+          },
+          "type": "array"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/ChatMessageExport"
+          },
+          "type": "array"
+        },
+        "metadata_schema": {
+          "$ref": "#/$defs/MetadataSchemaExport"
+        },
+        "post_processors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        },
+        "structural_annotation_sets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/StructuralAnnotationSetExport"
+          },
+          "type": "object"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "annotated_docs",
+        "doc_labels",
+        "text_labels",
+        "corpus",
+        "label_set",
+        "structural_annotation_sets",
+        "folders",
+        "document_paths",
+        "relationships",
+        "agent_config",
+        "md_description",
+        "md_description_revisions",
+        "post_processors"
+      ],
+      "title": "OpenContractsExportDataJsonV2Type",
+      "type": "object"
+    },
+    "OpenContractsGeneratedCorpusPythonType": {
+      "description": "Meant to be the output of a backend job annotating docs. This can be imported\nusing a slightly tweaked packaging script similar to what was done for the\nexport importing pipeline, but it's actually simpler and faster as we're\nnot recreating the documents.",
+      "properties": {
+        "annotated_docs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OpenContractsDocAnnotations"
+          },
+          "type": "object"
+        },
+        "doc_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "label_set": {
+          "$ref": "#/$defs/OpenContractsLabelSetType"
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "annotated_docs",
+        "doc_labels",
+        "text_labels",
+        "label_set"
+      ],
+      "title": "OpenContractsGeneratedCorpusPythonType",
+      "type": "object"
+    },
+    "OpenContractsLabelSetType": {
+      "properties": {
+        "creator": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon_data": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon_name": {
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "icon_data",
+        "icon_name",
+        "creator"
+      ],
+      "title": "OpenContractsLabelSetType",
+      "type": "object"
+    },
+    "OpenContractsRelationshipPythonType": {
+      "description": "Data type for individual Open Contract relationship data type converted\ninto JSON for import/export.\n\nNote that typically any 'old' ID is not the actual DB ID, so you'll need a map\nfrom these old ids to the new database IDs for any related objects (i.e. Annotations).",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relationshipLabel": {
+          "type": "string"
+        },
+        "source_annotation_ids": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "structural": {
+          "type": "boolean"
+        },
+        "target_annotation_ids": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "relationshipLabel",
+        "source_annotation_ids",
+        "target_annotation_ids",
+        "structural"
+      ],
+      "title": "OpenContractsRelationshipPythonType",
+      "type": "object"
+    },
+    "OpenContractsSinglePageAnnotationType": {
+      "description": "This is the data shape for our actual annotations on a given page of a pdf.\nIn practice, annotations are always assumed to be multi-page, and this means\nour annotation jsons are stored as a dict map of page #s to the annotation data:\n\nDict[int, OpenContractsSinglePageAnnotationType]\n\nThe tokensJsons array can reference both text tokens and image tokens,\nas images are now stored in the unified tokens[] array with is_image=True.",
+      "properties": {
+        "bounds": {
+          "$ref": "#/$defs/BoundingBoxPythonType"
+        },
+        "rawText": {
+          "type": "string"
+        },
+        "tokensJsons": {
+          "items": {
+            "$ref": "#/$defs/TokenIdPythonType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bounds",
+        "tokensJsons",
+        "rawText"
+      ],
+      "title": "OpenContractsSinglePageAnnotationType",
+      "type": "object"
+    },
+    "PageAwareTextSpan": {
+      "description": "Given an arbitrary start and end index in a doc, want to be able to split it\nacross pages, and we'll need page index information in additional to just\nstart and end indices.",
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "original_span_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "page",
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "PageAwareTextSpan",
+      "type": "object"
+    },
+    "PageFundsAnnotationsExportType": {
+      "properties": {
+        "form": {
+          "items": {
+            "$ref": "#/$defs/FunsdAnnotationType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "form"
+      ],
+      "title": "PageFundsAnnotationsExportType",
+      "type": "object"
+    },
+    "PawlsPageBoundaryPythonType": {
+      "description": "This is what a PAWLS Page Boundary obj looks like",
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "index"
+      ],
+      "title": "PawlsPageBoundaryPythonType",
+      "type": "object"
+    },
+    "PawlsPagePythonType": {
+      "description": "Pawls files are comprised of lists of jsons that correspond to the\nnecessary tokens and page information for a given page. This describes\nthe data shape for each of those page objs.\n\nThe tokens array contains both text tokens and image tokens. Image tokens\nare identified by having is_image=True and can be referenced using the\nsame TokenIdPythonType as text tokens.",
+      "properties": {
+        "page": {
+          "$ref": "#/$defs/PawlsPageBoundaryPythonType"
+        },
+        "tokens": {
+          "items": {
+            "$ref": "#/$defs/PawlsTokenPythonType"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "page",
+        "tokens"
+      ],
+      "title": "PawlsPagePythonType",
+      "type": "object"
+    },
+    "PawlsTokenPythonType": {
+      "description": "Unified token type for PAWLs data. Represents either a text token or an\nimage token within a PDF page.\n\nText tokens have:\n- x, y, width, height: Position and dimensions in PDF points\n- text: The text content\n\nImage tokens have:\n- x, y, width, height: Position and dimensions in PDF points\n- text: Empty string for images\n- is_image: True to indicate this is an image token\n- image_path: Storage path reference to the image file\n- format: Image format (\"jpeg\" or \"png\")\n- content_hash: SHA-256 hash for deduplication\n- original_width, original_height: Original pixel dimensions\n- image_type: \"embedded\" (extracted from PDF) or \"cropped\" (region crop)\n\nThis unified approach allows images to be referenced using the same\nTokenIdPythonType as text tokens, simplifying annotation handling.",
+      "properties": {
+        "base64_data": {
+          "type": "string"
+        },
+        "char_end": {
+          "type": "integer"
+        },
+        "char_start": {
+          "type": "integer"
+        },
+        "content_hash": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "height": {
+          "type": "number"
+        },
+        "image_path": {
+          "type": "string"
+        },
+        "image_type": {
+          "type": "string"
+        },
+        "is_image": {
+          "type": "boolean"
+        },
+        "original_height": {
+          "type": "integer"
+        },
+        "original_width": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "text"
+      ],
+      "title": "PawlsTokenPythonType",
+      "type": "object"
+    },
+    "SpanAnnotation": {
+      "properties": {
+        "annotation_label": {
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/TextSpan"
+        }
+      },
+      "required": [
+        "span",
+        "annotation_label"
+      ],
+      "title": "SpanAnnotation",
+      "type": "object"
+    },
+    "StructuralAnnotationSetExport": {
+      "description": "Export format for StructuralAnnotationSet - shared structural annotations\nacross document copies.",
+      "properties": {
+        "content_hash": {
+          "type": "string"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parser_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parser_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pawls_file_content": {
+          "items": {
+            "$ref": "#/$defs/PawlsPagePythonType"
+          },
+          "type": "array"
+        },
+        "structural_annotations": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsAnnotationPythonType"
+          },
+          "type": "array"
+        },
+        "structural_relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        },
+        "token_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "txt_content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "content_hash",
+        "parser_name",
+        "parser_version",
+        "page_count",
+        "token_count",
+        "pawls_file_content",
+        "txt_content",
+        "structural_annotations",
+        "structural_relationships"
+      ],
+      "title": "StructuralAnnotationSetExport",
+      "type": "object"
+    },
+    "TextSpan": {
+      "description": "Stores start and end indices of a span",
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text",
+        "id"
+      ],
+      "title": "TextSpan",
+      "type": "object"
+    },
+    "TextSpanData": {
+      "description": "Stores start and end indices of a span",
+      "properties": {
+        "end": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "TextSpanData",
+      "type": "object"
+    },
+    "TokenIdPythonType": {
+      "description": "Reference to a token (text or image) within the PAWLs data structure.\nUsed in annotations to reference specific tokens on a page.\n\nSince images are now stored as tokens with is_image=True in the unified\ntokens[] array, both text and image tokens are referenced using this\nsame type.",
+      "properties": {
+        "pageIndex": {
+          "type": "integer"
+        },
+        "tokenIndex": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pageIndex",
+        "tokenIndex"
+      ],
+      "title": "TokenIdPythonType",
+      "type": "object"
+    },
+    "WorkerDocumentUploadMetadataType": {
+      "description": "JSON metadata payload for a single-document worker upload.\n\nExtends the V2 document export format with:\n- Pre-computed embeddings\n- Target path / folder placement\n- Label definitions (so missing labels can be auto-created)\n\nThe document file itself is sent as a separate multipart field.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "custom_meta": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "doc_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "doc_labels_definitions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "embeddings": {
+          "$ref": "#/$defs/WorkerEmbeddingsType"
+        },
+        "file_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labelled_text": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsAnnotationPythonType"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "items": {
+            "$ref": "#/$defs/WorkerMetadataFieldType"
+          },
+          "type": "array"
+        },
+        "page_count": {
+          "type": "integer"
+        },
+        "parser_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parser_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pawls_file_content": {
+          "items": {
+            "$ref": "#/$defs/PawlsPagePythonType"
+          },
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "$ref": "#/$defs/OpenContractsRelationshipPythonType"
+          },
+          "type": "array"
+        },
+        "target_folder_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text_labels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/AnnotationLabelPythonType"
+          },
+          "type": "object"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "content",
+        "page_count",
+        "pawls_file_content"
+      ],
+      "title": "WorkerDocumentUploadMetadataType",
+      "type": "object"
+    },
+    "WorkerEmbeddingsType": {
+      "description": "Embedding data included in a worker document upload.\n\nExternal workers pre-compute embeddings and include them so that the server\ncan store them directly without re-running an embedder. The embedder_path\nmust match one of the supported embedding dimensions (384–4096).",
+      "properties": {
+        "annotation_embeddings": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "document_embedding": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "embedder_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "embedder_path"
+      ],
+      "title": "WorkerEmbeddingsType",
+      "type": "object"
+    },
+    "WorkerMetadataFieldType": {
+      "description": "One typed metadata value to set on a worker-uploaded document.",
+      "properties": {
+        "column_name": {
+          "type": "string"
+        },
+        "data_type": {
+          "type": "string"
+        },
+        "validation_config": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {}
+      },
+      "required": [
+        "column_name",
+        "data_type",
+        "value"
+      ],
+      "title": "WorkerMetadataFieldType",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/Open-Source-Legal/contract-data-model/schema",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenContracts contract data model"
+}

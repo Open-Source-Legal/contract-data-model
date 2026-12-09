@@ -1,0 +1,9 @@
+Contract Data Model
+Copyright (c) 2026 Open Source Legal
+
+Contract Data Model is licensed under the MIT License (see LICENSE).
+
+The types in this package are derived from OpenContracts
+(https://github.com/Open-Source-Legal/OpenContracts),
+Copyright (c) 2026 John Scrudato IV, which is also distributed under the MIT
+License.

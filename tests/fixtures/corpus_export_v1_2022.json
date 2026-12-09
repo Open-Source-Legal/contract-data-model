@@ -1,0 +1,521 @@
+{
+  "annotated_docs": {
+    "Law_Insider_active-with-me-inc_stock-purchase-agreement_Filed_17-08-2016_Contract_EUuvI5K.pdf": {
+      "doc_labels": [
+        "Supply"
+      ],
+      "labelled_text": [
+        {
+          "id": "4558",
+          "annotationLabel": "1",
+          "rawText": " ACTIVE WITH ME, Inc.",
+          "page": 0,
+          "annotation_json": {
+            "0": {
+              "bounds": {
+                "top": 88.44,
+                "left": 76.2,
+                "right": 186.23999999999998,
+                "bottom": 103.08
+              },
+              "rawText": "ACTIVE WITH ME, Inc.",
+              "tokensJsons": [
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 22
+                },
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 23
+                },
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 24
+                },
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 25
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "4564",
+          "annotationLabel": "1",
+          "rawText": " Exhibit 10.2",
+          "page": 0,
+          "annotation_json": {
+            "0": {
+              "bounds": {
+                "top": 32.28,
+                "left": 512.16,
+                "right": 581.16,
+                "bottom": 45.84
+              },
+              "rawText": "Exhibit 10.2",
+              "tokensJsons": [
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 0
+                },
+                {
+                  "pageIndex": 0,
+                  "tokenIndex": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "title": "Stock Purchase Agreement",
+      "content": "I am not a real doc!",
+      "pawls_file_content": [
+        {
+          "page": {
+            "width": 612,
+            "height": 792,
+            "index": 0
+          },
+          "tokens": [
+            {
+              "x": 515.16,
+              "y": 35.28,
+              "width": 36.0,
+              "height": 7.56,
+              "text": "Exhibit"
+            },
+            {
+              "x": 556.1999999999999,
+              "y": 35.28,
+              "width": 21.96,
+              "height": 7.56,
+              "text": "10.2"
+            },
+            {
+              "x": 230.76,
+              "y": 57.96,
+              "width": 32.4,
+              "height": 7.56,
+              "text": "STOCK"
+            },
+            {
+              "x": 267.12,
+              "y": 57.96,
+              "width": 51.48,
+              "height": 7.56,
+              "text": "PURCHASE"
+            },
+            {
+              "x": 321.84,
+              "y": 57.96,
+              "width": 60.839999999999996,
+              "height": 7.56,
+              "text": "AGREEMENT"
+            },
+            {
+              "x": 69.84,
+              "y": 80.28,
+              "width": 22.32,
+              "height": 7.56,
+              "text": "THIS"
+            },
+            {
+              "x": 96.11999999999999,
+              "y": 80.28,
+              "width": 32.4,
+              "height": 7.56,
+              "text": "STOCK"
+            },
+            {
+              "x": 132.48,
+              "y": 80.28,
+              "width": 51.48,
+              "height": 7.56,
+              "text": "PURCHASE"
+            },
+            {
+              "x": 187.2,
+              "y": 80.28,
+              "width": 53.64,
+              "height": 7.56,
+              "text": "AGREEMENT"
+            },
+            {
+              "x": 241.92,
+              "y": 80.28,
+              "width": 30.24,
+              "height": 9.0,
+              "text": "(this"
+            },
+            {
+              "x": 276.48,
+              "y": 80.28,
+              "width": 69.84,
+              "height": 9.719999999999999,
+              "text": "“Agreement”),"
+            },
+            {
+              "x": 350.64,
+              "y": 80.28,
+              "width": 26.64,
+              "height": 7.56,
+              "text": "dated"
+            },
+            {
+              "x": 381.24,
+              "y": 82.08,
+              "width": 10.44,
+              "height": 5.76,
+              "text": "as"
+            },
+            {
+              "x": 395.64,
+              "y": 80.28,
+              "width": 9.0,
+              "height": 7.56,
+              "text": "of"
+            },
+            {
+              "x": 407.88,
+              "y": 80.64,
+              "width": 33.839999999999996,
+              "height": 9.36,
+              "text": "August"
+            },
+            {
+              "x": 445.68,
+              "y": 80.64,
+              "width": 12.959999999999999,
+              "height": 8.28,
+              "text": "15,"
+            },
+            {
+              "x": 463.32,
+              "y": 80.28,
+              "width": 25.56,
+              "height": 8.64,
+              "text": "2016,"
+            },
+            {
+              "x": 493.56,
+              "y": 80.28,
+              "width": 6.84,
+              "height": 7.56,
+              "text": "is"
+            },
+            {
+              "x": 504.71999999999997,
+              "y": 80.28,
+              "width": 26.64,
+              "height": 7.56,
+              "text": "made"
+            },
+            {
+              "x": 535.68,
+              "y": 80.28,
+              "width": 10.44,
+              "height": 9.719999999999999,
+              "text": "by"
+            },
+            {
+              "x": 550.0799999999999,
+              "y": 80.28,
+              "width": 16.919999999999998,
+              "height": 7.56,
+              "text": "and"
+            },
+            {
+              "x": 34.92,
+              "y": 91.44,
+              "width": 40.68,
+              "height": 7.56,
+              "text": "between"
+            },
+            {
+              "x": 79.2,
+              "y": 91.44,
+              "width": 34.92,
+              "height": 7.56,
+              "text": "ACTIVE"
+            },
+            {
+              "x": 117.72,
+              "y": 91.8,
+              "width": 24.84,
+              "height": 7.199999999999999,
+              "text": "WITH"
+            },
+            {
+              "x": 147.6,
+              "y": 91.8,
+              "width": 12.959999999999999,
+              "height": 7.199999999999999,
+              "text": "ME,"
+            },
+            {
+              "x": 161.64,
+              "y": 91.8,
+              "width": 21.599999999999998,
+              "height": 8.28,
+              "text": "Inc."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "corpus": {
+    "id": 6,
+    "title": "Test Corpus",
+    "description": "Test for testy tests.",
+    "icon_name": "0d2ef86d-135d-44f6-9527-24bd50268751_78d1292f-58d8-4400-a85b-2cdcbd8926bc.png",
+    "icon_data": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABmJLR0QA/wD/AP+g",
+    "creator": "user@example.com",
+    "label_set": 1
+  },
+  "label_set": {
+    "id": 1,
+    "title": "CUAD Labels",
+    "description": "CUAD labelset for the Atticus Project's CUAD Corpus.",
+    "icon_name": "f8282799-141f-4fed-9c0c-333f434e2831_AtticusProject.webp",
+    "icon_data": "UklGRiBFAABXRUJQVlA4WAoAAAAYAAAAZwEAZwEAVlA4TD9EAAAvZ8FZEFUHg7aN",
+    "creator": "user@example.com"
+  },
+  "doc_labels": {
+    "80": {
+      "id": "80",
+      "color": "#2ab22a",
+      "description": "Add a description for Affiliate Agreement",
+      "icon": "tag",
+      "text": "Affiliate Agreement",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "81": {
+      "id": "81",
+      "color": "#1bf75d",
+      "description": "Add a description for Affiliate_Agreements",
+      "icon": "tag",
+      "text": "Affiliate_Agreements",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "82": {
+      "id": "82",
+      "color": "#015dc6",
+      "description": "Add a description for Agency Agreements",
+      "icon": "tag",
+      "text": "Agency Agreements",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "83": {
+      "id": "83",
+      "color": "#f45f58",
+      "description": "Add a description for Co_Branding",
+      "icon": "tag",
+      "text": "Co_Branding",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "84": {
+      "id": "84",
+      "color": "#9e1f47",
+      "description": "Add a description for Collaboration",
+      "icon": "tag",
+      "text": "Collaboration",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "85": {
+      "id": "85",
+      "color": "#d15449",
+      "description": "Add a description for Consulting Agreements",
+      "icon": "tag",
+      "text": "Consulting Agreements",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "86": {
+      "id": "86",
+      "color": "#d121c2",
+      "description": "Add a description for Development",
+      "icon": "tag",
+      "text": "Development",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "87": {
+      "id": "87",
+      "color": "#c366f4",
+      "description": "Add a description for Distributor",
+      "icon": "tag",
+      "text": "Distributor",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "88": {
+      "id": "88",
+      "color": "#66e8b4",
+      "description": "Add a description for Endorsement",
+      "icon": "tag",
+      "text": "Endorsement",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "89": {
+      "id": "89",
+      "color": "#e02c3e",
+      "description": "Add a description for Endorsement Agreement",
+      "icon": "tag",
+      "text": "Endorsement Agreement",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "90": {
+      "id": "90",
+      "color": "#7dbf28",
+      "description": "Add a description for Franchise",
+      "icon": "tag",
+      "text": "Franchise",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "91": {
+      "id": "91",
+      "color": "#6c14d1",
+      "description": "Add a description for Hosting",
+      "icon": "tag",
+      "text": "Hosting",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "92": {
+      "id": "92",
+      "color": "#53d6b5",
+      "description": "Add a description for IP",
+      "icon": "tag",
+      "text": "IP",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "93": {
+      "id": "93",
+      "color": "#63d354",
+      "description": "Add a description for Joint Venture",
+      "icon": "tag",
+      "text": "Joint Venture",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "94": {
+      "id": "94",
+      "color": "#098965",
+      "description": "Add a description for Joint Venture _ Filing",
+      "icon": "tag",
+      "text": "Joint Venture _ Filing",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "95": {
+      "id": "95",
+      "color": "#cd0ed3",
+      "description": "Add a description for License_Agreements",
+      "icon": "tag",
+      "text": "License_Agreements",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "96": {
+      "id": "96",
+      "color": "#dbb52e",
+      "description": "Add a description for Maintenance",
+      "icon": "tag",
+      "text": "Maintenance",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "97": {
+      "id": "97",
+      "color": "#0bb509",
+      "description": "Add a description for Manufacturing",
+      "icon": "tag",
+      "text": "Manufacturing",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "98": {
+      "id": "98",
+      "color": "#f4f44b",
+      "description": "Add a description for Marketing",
+      "icon": "tag",
+      "text": "Marketing",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "99": {
+      "id": "99",
+      "color": "#40e574",
+      "description": "Add a description for Non_Compete_Non_Solicit",
+      "icon": "tag",
+      "text": "Non_Compete_Non_Solicit",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "100": {
+      "id": "100",
+      "color": "#e031b7",
+      "description": "Add a description for Outsourcing",
+      "icon": "tag",
+      "text": "Outsourcing",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "101": {
+      "id": "101",
+      "color": "#36d8a5",
+      "description": "Add a description for Promotion",
+      "icon": "tag",
+      "text": "Promotion",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "102": {
+      "id": "102",
+      "color": "#dd54b4",
+      "description": "Add a description for Reseller",
+      "icon": "tag",
+      "text": "Reseller",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "103": {
+      "id": "103",
+      "color": "#99db43",
+      "description": "Add a description for Service",
+      "icon": "tag",
+      "text": "Service",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "104": {
+      "id": "104",
+      "color": "#e214d8",
+      "description": "Add a description for Sponsorship",
+      "icon": "tag",
+      "text": "Sponsorship",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "105": {
+      "id": "105",
+      "color": "#2b6887",
+      "description": "Add a description for Strategic Alliance",
+      "icon": "tag",
+      "text": "Strategic Alliance",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "106": {
+      "id": "106",
+      "color": "#0f4996",
+      "description": "Add a description for Supply",
+      "icon": "tag",
+      "text": "Supply",
+      "label_type": "DOC_TYPE_LABEL"
+    },
+    "107": {
+      "id": "107",
+      "color": "#4aef4a",
+      "description": "Add a description for Transportation",
+      "icon": "tag",
+      "text": "Transportation",
+      "label_type": "DOC_TYPE_LABEL"
+    }
+  },
+  "text_labels": {
+    "1": {
+      "id": "1",
+      "color": "#c17717",
+      "description": "Add a description for Parties",
+      "icon": "tag",
+      "text": "Parties",
+      "label_type": "TOKEN_LABEL"
+    }
+  }
+}

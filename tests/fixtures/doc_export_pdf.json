@@ -1,0 +1,370 @@
+{
+  "title": "Sample contract",
+  "content": "Exhibit 10.1 Certain information identified by bracketed asterisks ([ * * * ]) has been omitted from this exhibit because it is both not",
+  "description": null,
+  "pawls_file_content": [
+    {
+      "page": {
+        "width": 595.0,
+        "height": 842.0,
+        "index": 0
+      },
+      "tokens": [
+        {
+          "x": 503.91875,
+          "y": 51.18309375000001,
+          "width": 25.234218750000025,
+          "height": 8.206249999999955,
+          "text": "Exhibit",
+          "char_start": 0,
+          "char_end": 7
+        },
+        {
+          "x": 530.95834375,
+          "y": 51.18309375000001,
+          "width": 13.991656249999892,
+          "height": 8.206249999999955,
+          "text": "10.1",
+          "char_start": 8,
+          "char_end": 12
+        },
+        {
+          "x": 56.3625,
+          "y": 61.283093750000376,
+          "width": 26.222478499999994,
+          "height": 8.206249999999955,
+          "text": "Certain",
+          "char_start": 13,
+          "char_end": 20
+        },
+        {
+          "x": 84.42161300000001,
+          "y": 61.283093750000376,
+          "width": 40.84288499999997,
+          "height": 8.206249999999955,
+          "text": "information",
+          "char_start": 21,
+          "char_end": 32
+        },
+        {
+          "x": 127.10113249999996,
+          "y": 61.283093750000376,
+          "width": 32.27634275000001,
+          "height": 8.206249999999955,
+          "text": "identified",
+          "char_start": 33,
+          "char_end": 43
+        },
+        {
+          "x": 161.21410974999995,
+          "y": 61.283093750000376,
+          "width": 8.558335999999997,
+          "height": 8.206249999999955,
+          "text": "by",
+          "char_start": 44,
+          "char_end": 46
+        },
+        {
+          "x": 171.60908024999992,
+          "y": 61.283093750000376,
+          "width": 34.20559425000005,
+          "height": 8.206249999999955,
+          "text": "bracketed",
+          "char_start": 47,
+          "char_end": 56
+        },
+        {
+          "x": 207.6513089999999,
+          "y": 61.283093750000376,
+          "width": 29.659331750000064,
+          "height": 8.206249999999955,
+          "text": "asterisks",
+          "char_start": 57,
+          "char_end": 66
+        },
+        {
+          "x": 239.14727525000006,
+          "y": 61.283093750000376,
+          "width": 5.357898500000005,
+          "height": 8.206249999999955,
+          "text": "([",
+          "char_start": 67,
+          "char_end": 69
+        },
+        {
+          "x": 246.3418082500001,
+          "y": 61.283093750000376,
+          "width": 4.103125000000006,
+          "height": 8.206249999999955,
+          "text": "*",
+          "char_start": 70,
+          "char_end": 71
+        },
+        {
+          "x": 252.28156775000014,
+          "y": 61.283093750000376,
+          "width": 4.103124999999977,
+          "height": 8.206249999999955,
+          "text": "*",
+          "char_start": 72,
+          "char_end": 73
+        },
+        {
+          "x": 258.2213272500001,
+          "y": 61.283093750000376,
+          "width": 4.103124999999977,
+          "height": 8.206249999999955,
+          "text": "*",
+          "char_start": 74,
+          "char_end": 75
+        },
+        {
+          "x": 264.16108675000015,
+          "y": 61.283093750000376,
+          "width": 5.357898500000033,
+          "height": 8.206249999999955,
+          "text": "])",
+          "char_start": 76,
+          "char_end": 78
+        },
+        {
+          "x": 271.35561975000024,
+          "y": 61.283093750000376,
+          "width": 11.643103250000024,
+          "height": 8.206249999999955,
+          "text": "has",
+          "char_start": 79,
+          "char_end": 82
+        },
+        {
+          "x": 284.83535750000027,
+          "y": 61.283093750000376,
+          "width": 16.0736955000001,
+          "height": 8.206249999999955,
+          "text": "been",
+          "char_start": 83,
+          "char_end": 87
+        },
+        {
+          "x": 302.7456875000004,
+          "y": 61.283093750000376,
+          "width": 26.230684750000137,
+          "height": 8.206249999999955,
+          "text": "omitted",
+          "char_start": 88,
+          "char_end": 95
+        },
+        {
+          "x": 330.8130067500005,
+          "y": 61.283093750000376,
+          "width": 16.984589250000113,
+          "height": 8.206249999999955,
+          "text": "from",
+          "char_start": 96,
+          "char_end": 100
+        },
+        {
+          "x": 349.6342305000006,
+          "y": 61.283093750000376,
+          "width": 12.438326750000044,
+          "height": 8.206249999999955,
+          "text": "this",
+          "char_start": 101,
+          "char_end": 105
+        },
+        {
+          "x": 363.90919175000073,
+          "y": 61.283093750000376,
+          "width": 23.49800349999998,
+          "height": 8.206249999999955,
+          "text": "exhibit",
+          "char_start": 106,
+          "char_end": 113
+        },
+        {
+          "x": 389.24382975000066,
+          "y": 61.283093750000376,
+          "width": 26.68202849999983,
+          "height": 8.206249999999955,
+          "text": "because",
+          "char_start": 114,
+          "char_end": 121
+        },
+        {
+          "x": 417.76249275000043,
+          "y": 61.283093750000376,
+          "width": 4.898348499999997,
+          "height": 8.206249999999955,
+          "text": "it",
+          "char_start": 122,
+          "char_end": 124
+        },
+        {
+          "x": 424.4974757500004,
+          "y": 61.283093750000376,
+          "width": 5.357898499999976,
+          "height": 8.206249999999955,
+          "text": "is",
+          "char_start": 125,
+          "char_end": 127
+        },
+        {
+          "x": 431.6920087500003,
+          "y": 61.283093750000376,
+          "width": 15.638764249999895,
+          "height": 8.206249999999955,
+          "text": "both",
+          "char_start": 128,
+          "char_end": 132
+        },
+        {
+          "x": 449.1674075000001,
+          "y": 61.283093750000376,
+          "width": 11.183553249999932,
+          "height": 8.206249999999955,
+          "text": "not",
+          "char_start": 133,
+          "char_end": 136
+        },
+        {
+          "x": 72.0,
+          "y": 540.0,
+          "width": 180.0,
+          "height": 96.0,
+          "text": "",
+          "is_image": true,
+          "image_path": "documents/42/images/page_0_img_0.png",
+          "format": "png",
+          "content_hash": "889393fb69a5b305188405f66dd58ca1fefad6cef46cfbf85236146e633f2a66",
+          "original_width": 750,
+          "original_height": 400,
+          "image_type": "embedded"
+        }
+      ]
+    }
+  ],
+  "page_count": 1,
+  "doc_labels": [
+    "Contract"
+  ],
+  "labelled_text": [
+    {
+      "id": "pdf-0",
+      "annotationLabel": "Title",
+      "rawText": "Exhibit 10.1 Certain information",
+      "page": 0,
+      "annotation_json": {
+        "0": {
+          "bounds": {
+            "top": 51.18309375000001,
+            "bottom": 69.48934375000033,
+            "left": 56.3625,
+            "right": 544.9499999999999
+          },
+          "tokensJsons": [
+            {
+              "pageIndex": 0,
+              "tokenIndex": 0
+            },
+            {
+              "pageIndex": 0,
+              "tokenIndex": 1
+            },
+            {
+              "pageIndex": 0,
+              "tokenIndex": 2
+            },
+            {
+              "pageIndex": 0,
+              "tokenIndex": 3
+            }
+          ],
+          "rawText": "Exhibit 10.1 Certain information"
+        }
+      },
+      "parent_id": null,
+      "annotation_type": "TOKEN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "pdf-1",
+      "annotationLabel": "Paragraph",
+      "rawText": "identified by bracketed asterisks ([ * * * ]) has been omitted from this exhibit because it is both not",
+      "page": 0,
+      "annotation_json": {
+        "v": 2,
+        "p": {
+          "0": {
+            "b": [
+              61.283093750000376,
+              127.10113249999996,
+              460.35096075,
+              69.48934375000033
+            ],
+            "t": "4-23"
+          }
+        }
+      },
+      "parent_id": "pdf-0",
+      "annotation_type": "TOKEN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "pdf-2",
+      "annotationLabel": "Figure",
+      "rawText": "",
+      "page": 0,
+      "annotation_json": {
+        "0": {
+          "bounds": {
+            "top": 540.0,
+            "bottom": 636.0,
+            "left": 72.0,
+            "right": 252.0
+          },
+          "tokensJsons": [
+            {
+              "pageIndex": 0,
+              "tokenIndex": 24
+            }
+          ],
+          "rawText": ""
+        }
+      },
+      "parent_id": null,
+      "annotation_type": "TOKEN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "IMAGE"
+      ],
+      "long_description": "Signature block scan.",
+      "link_url": null,
+      "data": null
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-0",
+      "relationshipLabel": "OC_PARENT_CHILD",
+      "source_annotation_ids": [
+        "pdf-0"
+      ],
+      "target_annotation_ids": [
+        "pdf-1"
+      ],
+      "structural": true
+    }
+  ],
+  "file_type": "application/pdf",
+  "pdf_file_hash": "713dd19746ead7a3f5f2d1d3f23b81c3beb3485eba8b267845fb76af7d53bee9",
+  "structural_set_hash": null,
+  "custom_meta": {
+    "source": "doc-chipper sample_contract.pdf"
+  }
+}

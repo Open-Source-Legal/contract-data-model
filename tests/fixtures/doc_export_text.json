@@ -1,0 +1,123 @@
+{
+  "title": "",
+  "content": "Mutual Non-Disclosure Agreement\n\nThis Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of March 3, 2025 by Alder Robotics, Inc. (\"Alder\") and Birchfield Labs LLC (\"Birchfield\").\n\n1. Confidential Information\n\n\"Confidential Information\" means any non-public information that a party discloses to the other party and marks as confidential.\n\n2. Term\n\nThis Agreement remains in effect for two (2) years from the date above.\n",
+  "description": "",
+  "pawls_file_content": [],
+  "page_count": 1,
+  "doc_labels": [],
+  "labelled_text": [
+    {
+      "id": "txt-0",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "Mutual Non-Disclosure Agreement",
+      "page": 1,
+      "annotation_json": {
+        "start": 0,
+        "end": 31,
+        "text": "Mutual Non-Disclosure Agreement"
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "txt-1",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "This Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of March 3, 2025 by Alder Robotics, Inc. (\"Alder\") and Birchfield Labs LLC (\"Birchfield\").",
+      "page": 1,
+      "annotation_json": {
+        "start": 33,
+        "end": 197,
+        "text": "This Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of March 3, 2025 by Alder Robotics, Inc. (\"Alder\") and Birchfield Labs LLC (\"Birchfield\")."
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "txt-2",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "1. Confidential Information",
+      "page": 1,
+      "annotation_json": {
+        "start": 199,
+        "end": 226,
+        "text": "1. Confidential Information"
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "txt-3",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "\"Confidential Information\" means any non-public information that a party discloses to the other party and marks as confidential.",
+      "page": 1,
+      "annotation_json": {
+        "start": 228,
+        "end": 356,
+        "text": "\"Confidential Information\" means any non-public information that a party discloses to the other party and marks as confidential."
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "txt-4",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "2. Term",
+      "page": 1,
+      "annotation_json": {
+        "start": 358,
+        "end": 365,
+        "text": "2. Term"
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    },
+    {
+      "id": "txt-5",
+      "annotationLabel": "PARAGRAPH",
+      "rawText": "This Agreement remains in effect for two (2) years from the date above.",
+      "page": 1,
+      "annotation_json": {
+        "start": 367,
+        "end": 438,
+        "text": "This Agreement remains in effect for two (2) years from the date above."
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true,
+      "content_modalities": [
+        "TEXT"
+      ]
+    }
+  ],
+  "text_labels": {
+    "PARAGRAPH": {
+      "id": null,
+      "color": "grey",
+      "description": "Structural paragraph chunk",
+      "icon": "expand",
+      "text": "PARAGRAPH",
+      "label_type": "SPAN_LABEL",
+      "parent_id": null
+    }
+  }
+}
