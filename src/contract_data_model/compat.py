@@ -99,10 +99,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--new-version", required=True)
     args = parser.parse_args(argv)
 
-    problems = breaking_changes(
-        json.loads(args.old.read_text(encoding="utf-8")),
-        json.loads(args.new.read_text(encoding="utf-8")),
-    )
+    old = json.loads(args.old.read_text(encoding="utf-8"))
+    new = json.loads(args.new.read_text(encoding="utf-8"))
+    for name, previous in old.get("$defs", {}).items():
+        if "enum" in previous:
+            values = new.get("$defs", {}).get(name, {}).get("enum", [])
+            for value in values:
+                if value not in previous["enum"]:
+                    print(
+                        f"{name} gained {value!r}. Upgrade readers before emitting this value. "
+                        "Older schemas reject it."
+                    )
+
+    problems = breaking_changes(old, new)
     if not problems:
         print(f"No breaking changes since {args.old_version}.")
         return 0

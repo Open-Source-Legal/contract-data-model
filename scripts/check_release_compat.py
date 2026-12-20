@@ -25,18 +25,29 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
 
 def last_release(repo: Path, new_version: str) -> str | None:
-    """The newest release tag reachable from HEAD, other than this version's own."""
-    described = _git(
-        repo,
-        "describe",
-        "--tags",
-        "--abbrev=0",
-        "--match",
-        "v[0-9]*",
-        "--exclude",
-        f"v{new_version}",
-    )
-    return described.stdout.strip() if described.returncode == 0 else None
+    """Skip the current release only while verifying its tagged, unchanged schema."""
+    tags = _git(repo, "tag", "--merged", "HEAD", "--list", "v[0-9]*")
+    if tags.returncode:
+        raise RuntimeError(f"Could not list release tags: {tags.stderr.strip()}")
+    candidates = set(tags.stdout.splitlines())
+    current = f"v{new_version}"
+    exclude = []
+    if current in candidates:
+        # Before a version bump the latest release is still the baseline,
+        # including when testing an uncommitted change on the release commit.
+        here = _git(repo, "tag", "--points-at", "HEAD", "--list", current)
+        if (
+            here.stdout.strip() == current
+            and _git(repo, "diff", "--quiet", "HEAD", "--", SCHEMA_PATH).returncode == 0
+        ):
+            candidates.remove(current)
+            exclude = ["--exclude", current]
+    if not candidates:
+        return None
+    described = _git(repo, "describe", "--tags", "--abbrev=0", "--match", "v[0-9]*", *exclude)
+    if described.returncode:
+        raise RuntimeError(f"Could not identify the last release: {described.stderr.strip()}")
+    return described.stdout.strip()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -45,7 +56,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--new-version", default=version("contract-data-model"))
     args = parser.parse_args(argv)
 
-    tag = last_release(args.repo, args.new_version)
+    try:
+        tag = last_release(args.repo, args.new_version)
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        return 1
     if tag is None:
         print("No earlier release to compare with.")
         return 0

@@ -44,10 +44,17 @@ def _validator(type_name: str) -> Any:
 
 def violations(instance: Any, type_name: str) -> list[SchemaViolation]:
     """Every way ``instance`` differs from ``type_name``; empty when it conforms."""
-    errors = sorted(_validator(type_name).iter_errors(instance), key=lambda e: list(e.path))
+    # Python maps can mix integer and string IDs before JSON serialization.
+    errors = sorted(
+        _validator(type_name).iter_errors(instance),
+        key=lambda error: [(isinstance(part, str), part) for part in error.path],
+    )
     return [
         SchemaViolation(
-            path="".join(f"/{part}" for part in error.path),
+            # RFC 6901 escapes each key before joining the path segments.
+            path="".join(
+                "/" + str(part).replace("~", "~0").replace("/", "~1") for part in error.path
+            ),
             message=error.message,
         )
         for error in errors

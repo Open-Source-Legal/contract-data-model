@@ -139,8 +139,13 @@ Several packages share these types, so a change here reaches all of them.
 - **A library depends on a series** (`contract-data-model>=0.1,<0.2`). An
   application pins one release.
 
-CI enforces the first rule: `scripts/check_release_compat.py` compares the
-schema with the last release tag.
+Deploy readers before writers start emitting a new enum value. An older
+schema accepts unknown object keys but rejects unknown enum values.
+`contract_data_model.compat` reports additions as rollout reminders.
+
+CI runs `scripts/check_release_compat.py` against the last reachable release
+even before the package version is bumped. On the release commit with an
+unchanged schema it skips that commit's own tag to check the prior release.
 
 ## Development
 
