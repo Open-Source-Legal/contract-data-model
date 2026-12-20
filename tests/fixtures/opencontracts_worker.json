@@ -1,0 +1,50 @@
+{
+  "title": "Amendment",
+  "description": "",
+  "content": "One year.",
+  "page_count": 1,
+  "file_type": "text/plain",
+  "pawls_file_content": [],
+  "labelled_text": [
+    {
+      "id": "a1",
+      "annotationLabel": "Term",
+      "rawText": "One year.",
+      "page": 1,
+      "annotation_json": {
+        "start": 0,
+        "end": 9,
+        "text": "One year."
+      },
+      "parent_id": null,
+      "annotation_type": "SPAN_LABEL",
+      "structural": true
+    }
+  ],
+  "relationships": [],
+  "doc_labels": [
+    "Contract"
+  ],
+  "text_labels": {
+    "Term": {
+      "label_type": "SPAN_LABEL",
+      "color": "grey",
+      "description": "Parser Structural Label",
+      "icon": "expand",
+      "text": "Term",
+      "read_only": true
+    }
+  },
+  "doc_labels_definitions": {
+    "Contract": {
+      "label_type": "DOC_TYPE_LABEL",
+      "color": "grey",
+      "description": "Parser Document Label",
+      "icon": "tag",
+      "text": "Contract",
+      "read_only": true
+    }
+  },
+  "parser_name": "TxtParser",
+  "parser_version": "1.0"
+}

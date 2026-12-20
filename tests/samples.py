@@ -325,8 +325,12 @@ WORKER_UPLOAD: WorkerDocumentUploadMetadataType = {
     "doc_labels_definitions": {"Contract": CONTRACT_LABEL},
     "embeddings": {
         "embedder_path": "sentence-transformers/all-MiniLM-L6-v2",
-        "document_embedding": [0.012, -0.048, 0.33],
-        "annotation_embeddings": {"txt-0": [0.2, 0.1, -0.05]},
+        "model_identity": "example-revision",
+        "document_embedding": [0.012, -0.048, 0.33] * 128,
+        "annotation_embeddings": {
+            "txt-0": [0.2, 0.1, -0.05] * 128,
+            "txt-1": [0.1, -0.2, 0.04] * 128,
+        },
     },
     "parser_name": "TxtParser",
     "parser_version": "0.3.1",

@@ -296,6 +296,16 @@
     "ChatMessageExport": {
       "description": "Export format for ChatMessage.\nOptional - only included if include_conversations=True.",
       "properties": {
+        "agent_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "approved_by_email": {
           "anyOf": [
             {
@@ -318,11 +328,25 @@
         "creator_email": {
           "type": "string"
         },
+        "data": {},
         "id": {
           "type": "string"
         },
         "message_type": {
           "type": "string"
+        },
+        "msg_type": {
+          "type": "string"
+        },
+        "parent_message_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "role": {
           "type": "string"
@@ -429,6 +453,29 @@
             }
           ]
         },
+        "chat_with_corpus": {
+          "type": "boolean"
+        },
+        "chat_with_document_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chat_with_document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "conversation_type": {
           "type": "string"
         },
@@ -438,8 +485,17 @@
         "creator_email": {
           "type": "string"
         },
+        "description": {
+          "type": "string"
+        },
         "id": {
           "type": "string"
+        },
+        "is_locked": {
+          "type": "boolean"
+        },
+        "is_pinned": {
+          "type": "boolean"
         },
         "is_public": {
           "type": "boolean"
@@ -2471,6 +2527,9 @@
             }
           ]
         },
+        "ingestion_run_id": {
+          "type": "string"
+        },
         "labelled_text": {
           "items": {
             "$ref": "#/$defs/OpenContractsAnnotationPythonType"
@@ -2511,6 +2570,9 @@
             "$ref": "#/$defs/PawlsPagePythonType"
           },
           "type": "array"
+        },
+        "preparation_identity": {
+          "type": "string"
         },
         "relationships": {
           "items": {
@@ -2583,6 +2645,9 @@
           ]
         },
         "embedder_path": {
+          "type": "string"
+        },
+        "model_identity": {
           "type": "string"
         }
       },
