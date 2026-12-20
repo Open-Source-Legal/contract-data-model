@@ -49,10 +49,10 @@ class OpenContractsExportDataJsonPythonType(TypedDict):
     # Lookup of pdf filename to the corresponding Annotation data
     annotated_docs: dict[str, OpenContractDocExport]
 
-    # Requisite labels, mapped from label name to label data
+    # Document label definitions keyed by stringified label ID.
     doc_labels: dict[str, AnnotationLabelPythonType]
 
-    # Requisite text labels, mapped from label name to label data
+    # Token, span and relationship definitions keyed by stringified label ID.
     text_labels: dict[str, AnnotationLabelPythonType]
 
     # Stores the corpus (todo - make sure the icon gets stored as base64)

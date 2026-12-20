@@ -116,11 +116,51 @@ TEXT_DOCUMENT: OpenContractDocExport = {
     "pdf_file_hash": DOCUMENT_HASH,
 }
 
+# Archive document annotations reference the label ID. Parser/worker
+# annotations in TEXT_DOCUMENT and shared structural annotations use its name.
+ARCHIVE_DOCUMENT: OpenContractDocExport = {
+    **TEXT_DOCUMENT,
+    "labelled_text": [
+        {**annotation, "annotationLabel": PARAGRAPH_LABEL["id"]}
+        for annotation in TEXT_DOCUMENT["labelled_text"]
+    ],
+}
+
+AGREEMENT: OpenContractDocExport = {
+    "title": "Agreement",
+    "content": "One year.",
+    "description": None,
+    "pawls_file_content": [],
+    "page_count": 1,
+    "doc_labels": ["Contract"],
+    "labelled_text": [
+        {
+            "id": "4410",
+            "annotationLabel": PARAGRAPH_LABEL["id"],
+            "rawText": "One year.",
+            "page": 1,
+            "annotation_json": {"start": 0, "end": 9, "text": "One year."},
+            "parent_id": None,
+            "annotation_type": "SPAN_LABEL",
+            "structural": False,
+        }
+    ],
+}
+
+AMENDS_LABEL: AnnotationLabelPythonType = {
+    "id": "14",
+    "text": "Amends",
+    "label_type": LabelType.RELATIONSHIP_LABEL,
+    "color": "#e9785f",
+    "description": "Amendment affecting an existing agreement.",
+    "icon": "link",
+}
+
 CORPUS_EXPORT_V3: OpenContractsExportDataJsonPythonTypeV3 = {
     "version": "3.0",
-    "annotated_docs": {"amendment-1.txt": TEXT_DOCUMENT},
-    "doc_labels": {"Contract": CONTRACT_LABEL},
-    "text_labels": {"PARAGRAPH": PARAGRAPH_LABEL},
+    "annotated_docs": {"amendment-1.txt": ARCHIVE_DOCUMENT, "agreement.txt": AGREEMENT},
+    "doc_labels": {CONTRACT_LABEL["id"]: CONTRACT_LABEL},
+    "text_labels": {PARAGRAPH_LABEL["id"]: PARAGRAPH_LABEL, AMENDS_LABEL["id"]: AMENDS_LABEL},
     "corpus": CORPUS,
     "label_set": LABEL_SET,
     "structural_annotation_sets": {
@@ -362,12 +402,12 @@ ANALYZER_MANIFEST: AnalyzerManifest = {
 GENERATED_CORPUS: OpenContractsGeneratedCorpusPythonType = {
     "annotated_docs": {
         "311": {
-            "doc_labels": ["Contract"],
-            "labelled_text": TEXT_DOCUMENT["labelled_text"],
+            "doc_labels": [CONTRACT_LABEL["id"]],
+            "labelled_text": ARCHIVE_DOCUMENT["labelled_text"],
         }
     },
-    "doc_labels": {"Contract": CONTRACT_LABEL},
-    "text_labels": {"PARAGRAPH": PARAGRAPH_LABEL},
+    "doc_labels": {CONTRACT_LABEL["id"]: CONTRACT_LABEL},
+    "text_labels": {PARAGRAPH_LABEL["id"]: PARAGRAPH_LABEL},
     "label_set": LABEL_SET_WITHOUT_ICON,
 }
 

@@ -59,3 +59,63 @@ def validate(instance: Any, type_name: str) -> None:
     found = violations(instance, type_name)
     if found:
         raise DataModelValidationError(type_name, found)
+
+
+_ARCHIVE_TYPES = {
+    "1.0": "OpenContractsExportDataJsonPythonType",
+    "2.0": "OpenContractsExportDataJsonV2Type",
+    "3.0": "OpenContractsExportDataJsonPythonTypeV3",
+}
+
+
+def validate_archive(
+    instance: Any, *, expected_version: str | None = None, check_relationships: bool = False
+) -> None:
+    """Check an archive's version and shape, optionally requiring a complete corpus.
+
+    The schemas allow extra keys, so matching a schema alone cannot determine
+    the archive version. Older V1 archives may need defaults before validation.
+    """
+    if not isinstance(instance, dict):
+        raise DataModelValidationError("archive", [SchemaViolation("", "Expected an object")])
+    version = instance.get("version", "1.0")
+    if not isinstance(version, str) or version not in _ARCHIVE_TYPES:
+        error = SchemaViolation("/version", f"Unsupported archive version {version!r}")
+        raise DataModelValidationError("archive", [error])
+    if expected_version is not None and version != expected_version:
+        error = SchemaViolation("/version", f"Expected {expected_version!r}, got {version!r}")
+        raise DataModelValidationError("archive", [error])
+
+    type_name = _ARCHIVE_TYPES[version]
+    validate(instance, type_name)
+    if not check_relationships or version == "1.0" or not instance["relationships"]:
+        return
+
+    # OpenContracts combines document maps for cross-document relationships.
+    # JSON keys collapse integer and string spellings of the same ID.
+    groups = [doc["labelled_text"] for doc in instance["annotated_docs"].values()]
+    groups.extend(
+        shared["structural_annotations"]
+        for shared in instance["structural_annotation_sets"].values()
+    )
+    counts: dict[str, int] = {}
+    for group in groups:
+        for annotation in group:
+            if annotation["id"] is not None:
+                key = str(annotation["id"])
+                counts[key] = counts.get(key, 0) + 1
+
+    errors = []
+    for i, rel in enumerate(instance["relationships"]):
+        for field in ("source_annotation_ids", "target_annotation_ids"):
+            for j, ref in enumerate(rel[field]):
+                count = counts.get(str(ref), 0)
+                if count != 1:
+                    errors.append(
+                        SchemaViolation(
+                            f"/relationships/{i}/{field}/{j}",
+                            f"Annotation ID {ref!r} resolves to {count} annotations",
+                        )
+                    )
+    if errors:
+        raise DataModelValidationError(type_name, errors)

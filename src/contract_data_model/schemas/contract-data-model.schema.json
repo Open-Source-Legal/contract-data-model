@@ -980,7 +980,7 @@
       "type": "object"
     },
     "LabelLookupPythonType": {
-      "description": "We need to inject these objs into our pipeline so tha tasks can\nlook up text or doc label pks by their *name* without needing to\nhit the database across some unknown number N tasks later in the\npipeline. We preload the lookups as this lets us look them up only\nonce with only a very small memory cost.",
+      "description": "Label definitions indexed by the producer's lookup key.\n\nCorpus exports key both maps by stringified label ID. A document's\ndoc_labels list still contains label text.",
       "properties": {
         "doc_labels": {
           "additionalProperties": {

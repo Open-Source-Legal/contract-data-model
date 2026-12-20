@@ -17,12 +17,10 @@ class AnnotationLabelPythonType(TypedDict):
 
 
 class LabelLookupPythonType(TypedDict):
-    """
-    We need to inject these objs into our pipeline so tha tasks can
-    look up text or doc label pks by their *name* without needing to
-    hit the database across some unknown number N tasks later in the
-    pipeline. We preload the lookups as this lets us look them up only
-    once with only a very small memory cost.
+    """Label definitions indexed by the producer's lookup key.
+
+    Corpus exports key both maps by stringified label ID. A document's
+    doc_labels list still contains label text.
     """
 
     text_labels: dict[str, AnnotationLabelPythonType]

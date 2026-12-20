@@ -42,10 +42,10 @@ class OpenContractsGeneratedCorpusPythonType(TypedDict):
 
     annotated_docs: dict[Union[str, int], OpenContractsDocAnnotations]
 
-    # Requisite labels, mapped from label name to label data
+    # Document label definitions. Annotations reference each label by its id.
     doc_labels: dict[Union[str, int], AnnotationLabelPythonType]
 
-    # Requisite text labels, mapped from label name to label data
+    # Text label definitions. Annotations reference each label by its id.
     text_labels: dict[Union[str, int], AnnotationLabelPythonType]
 
     # Stores the label set (todo - make sure the icon gets stored as base64)
