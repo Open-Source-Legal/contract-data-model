@@ -168,3 +168,13 @@ def test_a_breaking_change_is_allowed_in_a_new_series(
 
     assert main(args) == 0
     assert "released as a new series (0.1 -> 0.2)" in capsys.readouterr().out
+
+
+def test_added_enum_values_pass_with_a_rollout_reminder(
+    schema_files: Callable[..., list[str]], capsys: pytest.CaptureFixture[str]
+) -> None:
+    args = [*schema_files(_add_enum_value), "--old-version", "0.1.0", "--new-version", "0.1.1"]
+    assert main(args) == 0
+    output = capsys.readouterr().out
+    assert "LabelType gained 'METADATA_LABEL'" in output
+    assert "Upgrade readers before emitting" in output

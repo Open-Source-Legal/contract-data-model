@@ -231,3 +231,22 @@ def test_an_archive_from_2022_lacks_keys_the_types_now_require(load_fixture: Loa
         ),
         ("/corpus/label_set", "1 is not of type 'string'"),
     }
+
+
+def test_archive_filenames_are_escaped_as_json_pointer_segments() -> None:
+    data = {
+        **samples.CORPUS_EXPORT_V3,
+        "annotated_docs": {"dir/a~1b.txt": {**samples.TEXT_DOCUMENT, "page_count": "one"}},
+    }
+    found = violations(data, "OpenContractsExportDataJsonPythonTypeV3")
+    assert [v.path for v in found] == ["/annotated_docs/dir~1a~01b.txt/page_count"]
+
+
+def test_mixed_python_ids_report_all_violations_before_serialization() -> None:
+    data = {**samples.GENERATED_CORPUS, "annotated_docs": {10: None, "doc": None, 2: None}}
+    found = violations(data, "OpenContractsGeneratedCorpusPythonType")
+    assert [v.path for v in found] == [
+        "/annotated_docs/2",
+        "/annotated_docs/10",
+        "/annotated_docs/doc",
+    ]

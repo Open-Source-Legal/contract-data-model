@@ -127,3 +127,35 @@ def test_a_tag_that_is_not_a_release_is_ignored(repo: Repo) -> None:
 
     assert result.returncode == 0
     assert "No earlier release to compare with." in result.stdout
+
+
+def test_before_a_version_bump_the_latest_tag_is_the_baseline(repo: Repo) -> None:
+    repo.commit()
+    repo.tag("v0.1.0")
+    repo.commit(_drop_token_offsets)
+
+    result = repo.check("0.1.0")
+
+    assert result.returncode == 1
+    assert "PawlsTokenPythonType.char_start: the key was removed" in result.stderr
+
+
+def test_local_changes_on_a_release_commit_are_checked(repo: Repo) -> None:
+    repo.commit()
+    repo.tag("v0.1.0")
+    assert repo.check("0.1.0").returncode == 0
+
+    schema = json_schema()
+    _drop_token_offsets(schema["$defs"])
+    (repo.path / SCHEMA_PATH).write_text(json.dumps(schema), encoding="utf-8")
+
+    result = repo.check("0.1.0")
+    assert result.returncode == 1
+    assert "PawlsTokenPythonType.char_start: the key was removed" in result.stderr
+
+
+def test_a_git_error_is_not_treated_as_the_first_release(repo: Repo) -> None:
+    # No commit yet, so HEAD cannot be resolved.
+    result = repo.check("0.1.0")
+    assert result.returncode == 1
+    assert "Could not list release tags" in result.stderr
