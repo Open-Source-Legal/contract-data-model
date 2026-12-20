@@ -1,5 +1,7 @@
 """The PAWLS token layer: a document's pages and the tokens placed on them."""
 
+from typing import Literal
+
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -73,3 +75,37 @@ class PawlsPagePythonType(TypedDict):
 
     page: PawlsPageBoundaryPythonType
     tokens: list[PawlsTokenPythonType]
+
+
+class CompactPawlsImageType(TypedDict, total=False):
+    """Image metadata in the sixth slot of a compact PAWLS token."""
+
+    p: str  # image_path
+    b64: str  # base64_data
+    f: str  # format
+    ch: str  # content_hash
+    ow: int  # original_width
+    oh: int  # original_height
+    it: str  # image_type
+
+
+class CompactPawlsPageType(TypedDict):
+    """Page size and tokens [x, y, width, height, text, optional image metadata].
+
+    If present, o holds one character start per token, null where unknown.
+    """
+
+    w: float
+    h: float
+    t: list[
+        tuple[float, float, float, float, str]
+        | tuple[float, float, float, float, Literal[""], CompactPawlsImageType]
+    ]
+    o: NotRequired[list[int | None]]
+
+
+class CompactPawlsType(TypedDict):
+    """Compact PAWLS v2. A page's position in p is its zero-based page index."""
+
+    v: Literal[2]
+    p: list[CompactPawlsPageType]

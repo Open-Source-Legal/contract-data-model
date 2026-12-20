@@ -72,6 +72,9 @@ from contract_data_model.labels import (
     OpenContractsLabelSetType,
 )
 from contract_data_model.pawls import (
+    CompactPawlsImageType,
+    CompactPawlsPageType,
+    CompactPawlsType,
     PawlsPageBoundaryPythonType,
     PawlsPagePythonType,
     PawlsTokenPythonType,
@@ -97,6 +100,9 @@ __all__ = [
     "ChatMessageExport",
     "CompactAnnotationJsonType",
     "CompactPageAnnotationType",
+    "CompactPawlsImageType",
+    "CompactPawlsPageType",
+    "CompactPawlsType",
     "ContentModality",
     "ConversationExport",
     "CorpusActionExecutionExport",

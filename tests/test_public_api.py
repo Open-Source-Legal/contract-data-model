@@ -34,7 +34,7 @@ def test_every_declared_type_is_exported_from_the_package() -> None:
     declared = _declared_types()
 
     assert exported_types() == declared
-    assert len(declared) == 57
+    assert len(declared) == 60
 
 
 def test_all_is_sorted_and_has_no_duplicates() -> None:

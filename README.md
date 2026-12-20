@@ -46,7 +46,25 @@ of OpenContracts omit keys that are now required (`structural`, `parent_id`
 and `annotation_type` on an annotation, for example), so code that reads old
 archives must read those keys with a default.
 
-The compact v2 PAWLS layer (`{"v": 2, "p": [...]}`) has no type yet.
+### Compact PAWLS
+
+`CompactPawlsType` describes the compact v2 token layer emitted by Doc Chipper.
+Its `p` array gives pages in order. Each page has a width, height, tokens and
+an optional list of character offsets parallel to the tokens. For example,
+
+```json
+{"v": 2, "p": [{"w": 612, "h": 792, "t": [[72, 90, 34, 12, "Term"]], "o": [0]}]}
+```
+
+Validate this layer with `validate(layer, "CompactPawlsType")`. As with FUNSD,
+the fixed-length Python tuples serialize to JSON arrays. The page position
+is its zero-based index. An offset is a start in `content` or null when
+unknown. The end is the start plus the length of the token text.
+
+`OpenContractDocExport.pawls_file_content` still takes expanded pages.
+Expand a compact layer with the parser's `expand_pawls_pages` before
+validating the whole document. Compact annotation positions use a separate
+`CompactAnnotationJsonType` with a page map.
 
 ## JSON Schema
 
