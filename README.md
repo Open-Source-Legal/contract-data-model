@@ -10,6 +10,9 @@ JSON: a document's PAWLS token layer, its annotations and relationships, and
 the archives they travel in. This package is the one declaration of those
 shapes.
 
+See [Reading OpenContracts exports and worker uploads](docs/opencontracts.md)
+for adapting native conversations, offset-only spans and worker label definitions.
+
 ```bash
 pip install contract-data-model
 ```

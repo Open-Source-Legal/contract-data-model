@@ -155,6 +155,14 @@ class ConversationExport(TypedDict):
     created: str
     modified: str
 
+    # Document linkage and thread state carried by the OpenContracts exporter.
+    description: NotRequired[str]
+    is_locked: NotRequired[bool]
+    is_pinned: NotRequired[bool]
+    chat_with_document_id: NotRequired[str | None]
+    chat_with_document_hash: NotRequired[str | None]
+    chat_with_corpus: NotRequired[bool]
+
 
 class ChatMessageExport(TypedDict):
     """
@@ -172,6 +180,12 @@ class ChatMessageExport(TypedDict):
     approved_by_email: Optional[str]
     creator_email: str
     created: str
+
+    # The server reads msg_type on import, and links replies by exported ID.
+    msg_type: NotRequired[str]
+    agent_type: NotRequired[str | None]
+    parent_message_id: NotRequired[str | None]
+    data: NotRequired[Any]
 
 
 class MessageVoteExport(TypedDict):

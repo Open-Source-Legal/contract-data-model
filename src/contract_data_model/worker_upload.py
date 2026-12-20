@@ -24,6 +24,9 @@ class WorkerEmbeddingsType(TypedDict):
     # Identifies the model/pipeline that produced these embeddings
     embedder_path: str  # e.g. "sentence-transformers/all-MiniLM-L6-v2"
 
+    # Model revision required by servers that verify precomputed embeddings.
+    model_identity: NotRequired[str]
+
     # Document-level embedding (optional)
     document_embedding: NotRequired[Optional[list[float]]]
 
@@ -88,6 +91,8 @@ class WorkerDocumentUploadMetadataType(TypedDict):
     # parsed document carries the same provenance as one parsed in-cluster.
     parser_name: NotRequired[Optional[str]]
     parser_version: NotRequired[Optional[str]]
+    preparation_identity: NotRequired[str]  # Fingerprint of the worker's preparation settings
+    ingestion_run_id: NotRequired[str]  # UUID for an upload bound to an ingestion run
 
     # Arbitrary structured document metadata calculated by the remote worker's
     # pre-processing/enrichment stage. Stored verbatim on Document.custom_meta.
