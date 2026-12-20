@@ -8,6 +8,7 @@ about it.
 from contract_data_model import (
     AnalyzerManifest,
     AnnotationLabelPythonType,
+    CompactPawlsType,
     LabelType,
     OpenContractCorpusV2Type,
     OpenContractDocExport,
@@ -387,4 +388,21 @@ FUNSD_PAGE: PageFundsAnnotationsExportType = {
             "parent_id": None,
         }
     ]
+}
+
+
+COMPACT_PAWLS: CompactPawlsType = {
+    "v": 2,
+    "p": [
+        {
+            "w": 612,
+            "h": 792,
+            "t": [
+                (72, 90.5, 34, 12, "Term"),
+                (72, 110, 200, 120, "", {"p": "scan.png", "f": "png", "ow": 800, "oh": 480}),
+            ],
+            "o": [0, None],
+        },
+        {"w": 612, "h": 792, "t": []},
+    ],
 }

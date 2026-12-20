@@ -404,6 +404,141 @@
       "title": "CompactPageAnnotationType",
       "type": "object"
     },
+    "CompactPawlsImageType": {
+      "description": "Image metadata in the sixth slot of a compact PAWLS token.",
+      "properties": {
+        "b64": {
+          "type": "string"
+        },
+        "ch": {
+          "type": "string"
+        },
+        "f": {
+          "type": "string"
+        },
+        "it": {
+          "type": "string"
+        },
+        "oh": {
+          "type": "integer"
+        },
+        "ow": {
+          "type": "integer"
+        },
+        "p": {
+          "type": "string"
+        }
+      },
+      "title": "CompactPawlsImageType",
+      "type": "object"
+    },
+    "CompactPawlsPageType": {
+      "description": "Page size and tokens [x, y, width, height, text, optional image metadata].\n\nIf present, o holds one character start per token, null where unknown.",
+      "properties": {
+        "h": {
+          "type": "number"
+        },
+        "o": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "t": {
+          "items": {
+            "anyOf": [
+              {
+                "maxItems": 5,
+                "minItems": 5,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "maxItems": 6,
+                "minItems": 6,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "const": "",
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/CompactPawlsImageType"
+                  }
+                ],
+                "type": "array"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "w": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "w",
+        "h",
+        "t"
+      ],
+      "title": "CompactPawlsPageType",
+      "type": "object"
+    },
+    "CompactPawlsType": {
+      "description": "Compact PAWLS v2. A page's position in p is its zero-based page index.",
+      "properties": {
+        "p": {
+          "items": {
+            "$ref": "#/$defs/CompactPawlsPageType"
+          },
+          "type": "array"
+        },
+        "v": {
+          "const": 2,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "v",
+        "p"
+      ],
+      "title": "CompactPawlsType",
+      "type": "object"
+    },
     "ContentModality": {
       "description": "Content modalities that can be present in an annotation or supported by an embedder.\n\nUsed to track:\n- What types of content an annotation contains (content_modalities field)\n- What modalities an embedder can process (supported_modalities attribute)\n\nThis enables embedders to filter annotations they can process and allows\ncross-modal similarity search when embedders support multiple modalities\nin the same vector space (e.g., CLIP for text + images).",
       "enum": [
