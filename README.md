@@ -82,6 +82,25 @@ The file is `src/contract_data_model/schemas/contract-data-model.schema.json`.
 TypeScript types can be generated from it, for example with
 `json-schema-to-typescript`.
 
+## Resolving label references
+
+The same string field can refer to a different lookup depending on the payload.
+For a label with `id="12"` and `text="PARAGRAPH"`, an archive document uses
+`"12"` and its shared structural set uses `"PARAGRAPH"`.
+
+| Payload | Field | Resolve against |
+|---|---|---|
+| Corpus archive | Document `doc_labels[]` | Label text in the values of the archive's `doc_labels` map |
+| Corpus archive | Document `labelled_text[].annotationLabel` | Key of `text_labels`, normally the stringified label ID |
+| Shared structural set | `annotationLabel` | Label text and annotation type |
+| Corpus or structural relationship | `relationshipLabel` | Label text with type `RELATIONSHIP_LABEL` |
+| Analyzer results | `doc_labels[]` and `annotationLabel` | Analyzer-local `id` in the corresponding label definitions |
+| Worker upload | `doc_labels[]`, `annotationLabel`, `relationshipLabel` | Name in `doc_labels_definitions` or `text_labels` |
+
+For corpus-level relationships, use annotation IDs that are unique across
+the archive, including shared sets. Use the same string spelling for each ID
+and its references. An annotation with a null ID cannot be a target.
+
 ## Checking a value
 
 ```bash
@@ -96,6 +115,17 @@ violations(export, "OpenContractDocExport")  # or list what is wrong, with JSON 
 ```
 
 Keys a type does not declare are accepted.
+
+For a current corpus export, `validate_archive(data)` from
+`contract_data_model.validation` selects the schema by version.
+An absent marker or `"1.0"` selects V1. Only `"2.0"` and `"3.0"` select V2
+and V3 respectively. Pass `expected_version="3.0"` to require that format.
+For a complete archive, pass `check_relationships=True` to require each
+corpus-level relationship endpoint to resolve to exactly one annotation.
+Leave this off when reading a subset of the documents in a corpus.
+
+The ordinary `validate` function continues to check shape alone. Older
+archives may need the defaults described above before validation.
 
 ## Versions
 

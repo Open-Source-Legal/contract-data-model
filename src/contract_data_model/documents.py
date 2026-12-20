@@ -13,8 +13,7 @@ from contract_data_model.pawls import PawlsPagePythonType
 
 
 class OpenContractsDocAnnotations(TypedDict):
-    # Can have multiple doc labels. Want array of doc label ids, which will be
-    # mapped to proper objects after import.
+    # Document label text in corpus archives, analyzer-local IDs in analyzer output.
     doc_labels: list[str]
 
     # The annotations are stored in a list of JSONS matching OpenContractsAnnotationPythonType
@@ -22,8 +21,7 @@ class OpenContractsDocAnnotations(TypedDict):
 
     # Relationships are stored in a list of JSONS matching OpenContractsRelationshipPythonType.
     # These in the OpenContractsDocAnnotations should only be for the annotations that are
-    # contained WITHIN document. Plan to add a separate attr at corpus level for cross-doc
-    # relationships.
+    # contained within this document. V2/V3 archives also have corpus-level relationships.
     relationships: NotRequired[list[OpenContractsRelationshipPythonType]]
 
 
@@ -82,7 +80,7 @@ class OpenContractsAnnotatedDocumentImportType(TypedDict):
     # Document name
     pdf_name: str
 
-    # Lookup of pdf filename to the corresponding Annotation data
+    # Definitions for the document labels in doc_data.
     doc_labels: dict[str, AnnotationLabelPythonType]
 
     # Requisite text labels, mapped from label name to label data
