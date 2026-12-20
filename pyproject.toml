@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contract-data-model"
-version = "0.1.0"
+version = "0.1.1"
 description = "Standardized JSON representations of the OpenContracts data model, as Python types and JSON Schema."
 readme = "README.md"
 license = "MIT"
