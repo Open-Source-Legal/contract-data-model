@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [{ name = "Open Source Legal" }]
-keywords = ["opencontracts", "pawls", "annotations", "json-schema", "typeddict", "legal"]
+keywords = ["opencontracts", "pawls", "annotations", "json-schema", "typeddict", "legal", "legal-ai", "legaltech"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Typing :: Typed",
